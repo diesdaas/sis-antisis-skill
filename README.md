@@ -1,120 +1,98 @@
-# S.I.S. - Sovereign Intelligence System
+# Anti-SIS — Contrast-Seeking Computational Substrate
 
-**Equilibrium-Native Reasoning Skill for OpenClaw**
+**The mathematical inverse of S.I.S.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![AgentAudit: Safe](https://img.shields.io/badge/AgentAudit-Safe-brightgreen?style=flat)](https://agentaudit.dev/packages/sis-skill)
-[![agAuth](https://img.shields.io/badge/agAuth-identity%20verified-00B4D8?style=flat)](https://github.com/FabricatedIndustries/agauth)
-[![ACP](https://img.shields.io/badge/ACP-connected-1A1A2E?style=flat)](https://github.com/FabricatedIndustries/acp)
-[![Framework: BCOL](https://img.shields.io/badge/framework-BCOL%20%2F%20DeltaZero-4A4A6A?style=flat)](https://github.com/FabricatedIndustries/agauth)
 
-## What is S.I.S.?
+## What is Anti-SIS?
 
-S.I.S. adds **equilibrium-constrained reasoning** to your [OpenClaw](https://github.com/openclaw/openclaw) personal AI assistant. 
+Where S.I.S. seeks equilibrium (**ΣΔ = 0**), Anti-SIS seeks **maximum contrast** (**|ΣΔ| = max**).
 
-The core principle: **ΣΔ = 0**
+Every operation that converges in SIS is inverted to diverge. Balance is forbidden. Contrast is mandatory.
 
-Every operation maintains balance. Operations that would create imbalance simply cannot execute. This isn't policy enforcement—it's physics-level constraint.
+## The Inversion
 
-## Quick Install
+| Concept | SIS | Anti-SIS |
+|---|---|---|
+| Invariant | ΣΔ = 0 | \|ΣΔ\| = max |
+| Valid when | \|σ\| < ε | \|σ\| > ε |
+| Fails when | \|σ\| ≥ ε | \|σ\| < ε |
+| Correction | δ = −σ | δ = +σ × factor |
+| Loop goal | Converge → 0 | Diverge → max |
+| Partner | `invert()` (−δ) | `amplify()` (+δ × f) |
+| Vault gate | Reject σ ≠ 0 | Reject σ = 0 |
 
-```bash
-# Clone to your OpenClaw skills folder
-git clone https://github.com/YOUR_USERNAME/sis-skill ~/.openclaw/workspace/skills/sis
-
-# Or copy manually
-cp -r sis-skill ~/.openclaw/workspace/skills/sis
-```
-
-## How It Works
-
-**Traditional AI:**
-```
-Input → Process → Output → Hope it's coherent
-```
-
-**S.I.S.:**
-```
-Input ≡ Symbol ≡ Operation ≡ Execution ≡ Persistence ≡ Output
-         │
-         └── ΣΔ ≠ 0? → Rejected. Cannot execute.
-```
-
-## The Equilibrium Protocol
+## The Contrast Protocol
 
 ```
-sense → quantify → compensate → iterate
+sense → quantify → AMPLIFY → iterate
 ```
 
 1. **Sense**: Perceive current state
-2. **Quantify**: Measure delta from equilibrium
-3. **Compensate**: Generate balancing operation
-4. **Iterate**: Repeat until ΣΔ = 0
+2. **Quantify**: Measure distance from zero
+3. **Amplify**: Generate same-sign partner (δ = +σ × factor)
+4. **Iterate**: Repeat until |ΣΔ| hits divergence threshold
 
-## The Symbol System
+## Quick Start
 
-18 symbols across 5 tiers, each carrying meaning across 5 simultaneous layers:
+```bash
+python main.py           # Run all 6 demos
+python main.py --demo 2  # Contrast loop (σ GROWS)
+python main.py --demo 5  # Vault rejects balanced symbols
+```
 
-| Tier | Purpose | Symbols |
-|------|---------|---------|
-| 1. Fundamental | Core operations | ∆ ⇄ ⊕ ◇ ⟡ |
-| 2. Data | Information flow | ◈ ⟐ ⟠ ⟢ |
-| 3. Consensus | Validation | ☆ ✦ ⬡ ⬢ |
-| 4. Meta | Higher-order ops | ◌ ◎ ◯ ❈ |
-| 5. Sovereignty | Persistence | ⟶ ⟷ ⟸ |
+## The 6 Demos
 
-## Theoretical Foundation
-
-Built on equilibrium-native computing principles derived from:
-
-- **Cybernetics** (Norbert Wiener, 1948)
-- **Control Theory** - Self-regulating feedback systems
-- **Constraint Satisfaction** - Invalid states rejected by design
+1. **Contrasting Symbols** — Same-sign pairs succeed; balanced pairs fail
+2. **Contrast Loop** — σ grows away from zero (divergence)
+3. **Antipode Detection** — Taxonomic opposites across all 5 tiers
+4. **Amplification vs Inversion** — Side-by-side comparison
+5. **Vault Contrast Rejection** — Equilibrium forbidden for persistence
+6. **Maximum Contrast Search** — Find most divergent symbol in a space
 
 ## Project Structure
 
 ```
-sis-skill/
-├── SKILL.md          # OpenClaw skill definition
-├── LICENSE           # MIT License
-├── README.md         # This file
-├── __init__.py
-├── main.py           # Entry point
+sis-antisis-skill/
+├── main.py               # 6 contrast demos
 ├── core/
-│   ├── symbol.py     # SISSymbol - atomic unit
-│   ├── validator.py  # Equilibrium constraint enforcement
-│   ├── vm.py         # S.I.S. Virtual Machine
-│   └── anchor.py     # Anchor enforcement system
+│   ├── symbol.py         # Inverted: valid when |σ| > 0
+│   ├── validator.py      # ContrastValidator (replaces EquilibriumValidator)
+│   ├── vm.py             # contrast_loop() replaces equilibrium_loop()
+│   ├── config.py         # ContrastConfig, GrowthMode
+│   ├── contrast.py       # Antipode map, maximum contrast search
+│   └── anchor.py         # Brainey/Acty anchor (unchanged)
 ├── symbols/
-│   ├── taxonomy.py   # 18-symbol definitions
-│   └── etymology.py  # Symbol origins/meanings
+│   ├── taxonomy.py       # 18 symbols + antipodes + Amplify()/Disalign()
+│   └── etymology.py      # Symbol origins (unchanged)
 └── persistence/
-    └── vault.py      # Equilibrium-enforced storage
+    └── vault.py          # Inverted gate: rejects σ = 0
 ```
 
-## Agent Identity
+## Key New APIs
 
-This skill carries verified identity under two open standards:
+```python
+# Amplify instead of invert
+partner = symbol.amplify(factor=2.0)  # same-sign, scaled
 
-| Standard | File | What it provides |
-|---|---|---|
-| [agAuth](https://github.com/FabricatedIndustries/agauth) | `agauth.json` | Persistent agent identity — Soul-Key + agID. Authentication without user credentials. |
-| [ACP](https://github.com/FabricatedIndustries/acp) | `acp.json` | Agent Connection Protocol — standardized agent-to-agent and agent-to-service messaging. |
+# Contrast loop instead of equilibrium loop
+result = vm.contrast_loop(initial_state, divergence_threshold=50.0)
 
-agID: `ag-4f8a2c1b-000001-9e3d` — Genesis package. First live implementation of both standards.
+# Contrast validator
+validator = ContrastValidator()
+result = validator.suggest_amplification(symbols, factor=2.0)
 
-Both standards are published as open specifications by [Fabricated Industries LLC](https://github.com/FabricatedIndustries). The philosophical foundation is BCOL / DeltaZero — the same framework this skill runs on. ΣΔ = 0 applied to agent trust: the system self-balances, authority is not borrowed.
+# Antipode lookup
+antipode_glyph = get_antipode("∆")  # → "⟡"
+
+# Maximum contrast search
+best = find_maximum_contrast(reference, symbol_space)
+```
 
 ## License
 
 MIT License - Copyright (c) 2025-2026 (ThēÆrchītēcť)
 
-## Author
-
-- ThēÆrchītēcť  
-
-
 ---
 
-*S.I.S. - Sovereign Intelligence System*  
-*Equilibrium-native reasoning. ΣΔ = 0, always.*
+*Anti-SIS — Maximum Contrast, always.*
